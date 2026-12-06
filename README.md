@@ -6,6 +6,13 @@ breaking into the Chakravyuha. This repository holds the **base gameplay prototy
 
 All art is placeholder: characters and props are built from primitives, and sounds are synthesised in code.
 
+## Title theme draft
+
+[Chakravyuha title theme draft 1.html](Chakravyuha%20title%20theme%20draft%201.html) is a standalone, self-contained
+draft of the title screen with its theme music. Open it directly in a browser; no build or server is needed.
+The audio is also available on its own as
+[Chakravyuha title theme 44k draft 1.wav](Chakravyuha%20title%20theme%2044k%20draft%201.wav).
+
 ## Requirements
 
 - Unity **6000.3.26f1** with **Web Build Support**
