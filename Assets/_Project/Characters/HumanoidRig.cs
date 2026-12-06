@@ -27,6 +27,11 @@ namespace ProjectX.Characters
 
         public Renderer[] renderers;
 
+        [Header("Skinned models")]
+        [Tooltip("Extra rotation that brings a T-pose arm down to the side. Zero for arms modelled hanging.")]
+        public Vector3 armLeftRestEuler;
+        public Vector3 armRightRestEuler;
+
         MaterialPropertyBlock block;
         Color[] baseColors;
         Vector3 bodyRestPosition;
@@ -45,10 +50,32 @@ namespace ProjectX.Characters
         /// <summary>0 to 1 raise of the striking arm, used by enemies to telegraph a blow.</summary>
         public float Windup { get; set; }
 
+        // Joint order: torso, left leg, right leg, left arm, right arm.
+        readonly Quaternion[] restLocal = new Quaternion[5];
+        readonly Quaternion[] restInRig = new Quaternion[5];
+
         void Awake()
         {
             if (body != null) bodyRestPosition = body.localPosition;
+            CaptureRest(0, torso);
+            CaptureRest(1, legLeft);
+            CaptureRest(2, legRight);
+            CaptureRest(3, armLeft);
+            CaptureRest(4, armRight);
         }
+
+        void CaptureRest(int index, Transform joint)
+        {
+            restLocal[index] = joint != null ? joint.localRotation : Quaternion.identity;
+            restInRig[index] = joint != null ? Quaternion.Inverse(transform.rotation) * joint.rotation : Quaternion.identity;
+        }
+
+        /// <summary>
+        /// Turns a rotation given in the character's own space (X is its right, Z its forward) into a local
+        /// rotation for a joint. Imported skeleton bones have arbitrary axes, so this goes through the rest pose.
+        /// </summary>
+        Quaternion Pose(int index, Quaternion rotation) =>
+            restLocal[index] * (Quaternion.Inverse(restInRig[index]) * rotation * restInRig[index]);
 
         public void SetLocomotion(float normalisedSpeed) => speed01 = Mathf.Clamp01(normalisedSpeed);
 
@@ -171,11 +198,11 @@ namespace ProjectX.Characters
 
             body.localPosition = bodyPosition;
             body.localRotation = bodyRotation;
-            if (torso != null) torso.localRotation = torsoRotation;
-            if (legLeft != null) legLeft.localRotation = legL;
-            if (legRight != null) legRight.localRotation = legR;
-            if (armLeft != null) armLeft.localRotation = armL;
-            if (armRight != null) armRight.localRotation = armR;
+            if (torso != null) torso.localRotation = Pose(0, torsoRotation);
+            if (legLeft != null) legLeft.localRotation = Pose(1, legL);
+            if (legRight != null) legRight.localRotation = Pose(2, legR);
+            if (armLeft != null) armLeft.localRotation = Pose(3, armL * Quaternion.Euler(armLeftRestEuler));
+            if (armRight != null) armRight.localRotation = Pose(4, armR * Quaternion.Euler(armRightRestEuler));
         }
 
         void UpdateFlash(float dt)

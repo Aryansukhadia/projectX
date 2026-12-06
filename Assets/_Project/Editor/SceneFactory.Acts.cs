@@ -291,7 +291,8 @@ namespace ProjectX.EditorTools
             var figure = Gen.Go("Figure", go.transform, new Vector3(0f, 0.83f, -0.2f));
             look.bow = true;
             look.scale = 1.15f;
-            var rig = PrefabFactory.BuildHumanoid(figure.transform, look);
+            // A warrior with a model in Art/Characters uses it. The others stay as primitives for now.
+            var rig = PrefabFactory.BuildCharacter(figure.transform, look, name);
 
             // Only the root is on the enemy layer: its capsule is what the hero's blows and arrows hit.
             go.layer = Layers.Enemy;
