@@ -1,0 +1,457 @@
+# Ronak Bharadiya, session 1: designing and building the game
+# Exported from Claude Code session e0a9ef26-c368-4741-ad7c-d928f1d75c48
+
+> here in projectx Invent a brand-new 3d open world game. The game should be truly original, you can check out this ramayan game that recently someone build on internet with fabel 5.2 i want a similar concept with mahabharat story line that descibe in attach file its a website based game only easy to start and fast to load and player should understand the game control and story line. it should be interestig to play with some curiouness and also random events in game happend that make story line more better and interesting to play. Teach the rules inside the app with a short illustrated walkthrough. at start we focus on one player to play if time remaining we can continue building story line for other game player and multiplayer can play different part of story its next step so make it first in that way so in future we can adapt the changes we have to also focus on ui and gameplay like controllers first and back pov of main chartacter you can use and we are building this unity so you can use their default things to make it working its our initail prototype we make user experience better in later part and base branch will be on main_ronak later other contributor also add their stuff after base game play is completed so lets make a base game play properly 
+> 
+> here is the ramayan gameplay references what it does: https://claude.ai/artifact/31KP1cBg4Wg5gHUBQqVjJR
+> also check this ramayan website: https://thaxnay.com/ramayana/
+> and here is my details for my game play origionla scene:
+> 
+> <pasted_content id="6743">
+> The Six Maharathis
+> The six warriors who surrounded Abhimanyu
+> 1. Dronacharya
+> Commander and teacher
+> 2. Karna
+> Great archer
+> 3. Kripacharya
+> Senior warrior
+> 4. Ashwatthama
+> Son of Drona
+> 5. Kritavarma
+> Yadava warrior
+> 6. Brihadbala
+> King of Kosala
+> 
+> The final killer: Dushasana's son
+> He is a separate character, not one of the six. He strikes Abhimanyu with a mace after Abhimanyu has lost his weapons.
+> </pasted_content id="6743">
+> 
+> here also in port 9222 the brave is running if you need help of web searched 
+> 
+> for now just rewrite the above story in proper prompt so that later you will build a complete base for the game
+
+⏺ I'll look at the project folder and both references first, then write the prompt.
+
+⏺ Bash(List workspace and projectx folder)
+
+⏺ Artifact({"action": "read", "url": "https://claude.ai/artifact/31KP1cBg4Wg5gHUBQqVjJR", "prompt": "Summarize the game design: story structure/chapters, controls, camera,)
+
+⏺ Agent(Summarize Ramayana game site)
+
+⏺ Bash(Inspect projectX contents and branches)
+
+⏺ Bash(Read README and recent commits)
+
+⏺ The repo is empty apart from the README, and you're already on `main_ronak`. I'll write the prompt as a design brief in the repo, so it can drive the build later and other contributors can read it.
+
+⏺ Write(/home/odoo/personal/claude session/projectX/docs/GAME_PROMPT.md)
+
+⏺ Written for: whoever builds the game next (me in a later session, or your contributors), not for players.
+
+I've rewritten your idea as a build prompt in [docs/GAME_PROMPT.md](docs/GAME_PROMPT.md) on `main_ronak`. I haven't committed it.
+
+**The game:** *Chakravyuha: The Thirteenth Day*. You play Abhimanyu in third person, with the camera behind him. It's a Unity WebGL game that runs in the browser.
+
+**Story structure (4 acts, about 20–30 minutes):**
+1. **Camp at dawn:** a small open area that doubles as the tutorial. Yudhishthira, Bhima and the charioteer each teach one skill.
+2. **The field:** a chariot drive toward the formation, with a glimpse of Arjuna's distant fight.
+3. **Inside the formation:** 7 rotating rings whose gates line up on the conch rhythm. Jayadratha seals the way in behind Abhimanyu, then comes a duel with Lakshmana, Duryodhana's son.
+4. **The six warriors:** each one takes something away: chariot, bow, shield, sword. Abhimanyu ends up fighting with a chariot wheel until Dushasana's son makes the final strike. The ending can't be changed, so the score is how long and how honourably you hold out.
+
+**Curiosity and random events:**
+- **Womb memory:** glowing lotus echoes hidden in the camp play Arjuna's voice explaining how to break in. The fragment about getting out is always missing, which foreshadows the ending.
+- **Fate events:** 10 random battlefield events, such as Krishna's conch, a maddened elephant, a dust storm or the formation spinning faster. They're seedable, so a run can be replayed.
+
+**What else the prompt covers:**
+- A 6-card illustrated walkthrough, followed by hands-on practice in the camp.
+- A full controls table for keyboard and mouse, gamepad and touch.
+- The screen layout, checkpoints and browser saves.
+- A size limit of under 20 MB before you can play. The Ramayana game downloads about 45 MB first and crashes on Android.
+
+**Ready for multiplayer:** chapters and characters are data files, so adding one doesn't need core code changes. Day 13 also splits naturally into three fronts that happen at the same time: Abhimanyu, Arjuna against the warriors sworn to fight him, and Bhima held back by Jayadratha. In future multiplayer, each player can take one front.
+
+**Check one story detail:** in the original Mahabharata, Abhimanyu kills Brihadbala during this battle, so Brihadbala usually isn't counted among the six. I followed your list and flagged it in the doc; each warrior's role is a data entry, so it's an easy swap.
+
+I didn't need the Brave browser on port 9222.
+
+When you're ready, say "build it" and I'll set up the Unity project from this prompt.
+
+> /model
+>             
+>             claude-fable-5-2
+
+> <local-command-stdout>Set model to `claude-fable-5-2`</local-command-stdout>
+
+> Now you are at creation stage with fable 5.2 you now have a proper prompt inside the projectX/docs file name GAME_PROMPT.md so lets make the base for the game make it in a way so that it properly work in productions
+
+⏺ I'll check what's installed on this machine first, since a Unity build depends on the editor being available.
+
+⏺ Bash(Check for Unity editor, tooling and machine resources)
+
+⏺ Bash(Check Unity launcher, WebGL module, license and running editors)
+
+⏺ Bash(Inspect Unity CLI capabilities and license state)
+
+⏺ Bash(Check Unity license and module install commands)
+
+⏺ Unity 6000.3.26f1 is installed and licensed, but the WebGL build module is missing. I'll install it in the background while I create the project.
+
+⏺ Bash(List available Unity editor modules)
+
+⏺ Bash(Install Unity Web build support module)
+
+⏺ Bash(Read Unity CLI project and editor-driving commands)
+
+⏺ Bash(Read the Unity CLI agent guide)
+
+⏺ Read(/home/odoo/.claude/projects/-home-odoo-personal-claude-session/e0a9ef26-c368-4741-ad7c-d928f1d75c48/tool-results/berk5wuko.txt)
+
+⏺ Bash(Check memory and create a URP template project in scratch)
+
+⏺ Bash(Verify Web module install and inspect the template project)
+
+⏺ Bash(Move the Unity project into the repo and inspect settings)
+
+⏺ Bash(Check Cinemachine 3 API surface in the package cache)
+
+⏺ Bash(Trim packages, set product name, clear stale build settings)
+
+⏺ Bash(Open the project headless once to resolve and import packages)
+
+⏺ Bash(Create project folders and assembly definitions)
+
+⏺ Bash(Check resolve result and Cinemachine API names)
+
+⏺ Bash(Write core service locator, event bus, pool and text table)
+
+⏺ Bash(Write save system, config, input router and scene loader)
+
+⏺ Bash(Write audio synthesis, audio service and game manager)
+
+⏺ Bash(Add pause debounce to game manager)
+
+⏺ Bash(Write health, weapons and arrow projectile code)
+
+⏺ Bash(Write character definition, command, motor and placeholder rig)
+
+⏺ Bash(Check Cinemachine blend API and write the camera rig)
+
+⏺ Bash(Write labels, interactables, playable character and combat controller)
+
+⏺ Bash(Write chariot and insight ability; patch combat controller)
+
+⏺ Bash(Write enemy definition, AI and spawner)
+
+⏺ Bash(Write the Maharathi boss archer and destructible props)
+
+⏺ Bash(Write chapter, dialogue, objectives and cutscene code)
+
+⏺ Bash(Add shared events and write the interface contract for parallel agents)
+
+⏺ Agent(Daiva and world systems)
+
+⏺ Agent(Act directors and story text)
+
+⏺ Agent(UI Toolkit screens and HUD)
+
+⏺ Agent(Editor scene and asset generator)
+
+⏺ Bash(Write bootstrap, input actions asset and git config files)
+
+⏺ Bash(Confirm files exist and find built-in web templates)
+
+⏺ Bash(Read Unity's minimal web template)
+
+⏺ Bash(Read Unity's base web template)
+
+⏺ Bash(Read the minimal web template html)
+
+⏺ Bash(Write web template, build script and linker config)
+
+⏺ Bash(Write edit-mode tests for core and fate roller)
+
+⏺ Bash(Write play-mode smoke tests)
+
+⏺ The shared core, bootstrap, input bindings, build script, web loading page and tests are written. Four agents are now working in parallel on the fate/world systems, the act directors and story text, the UI, and the scene generator. I'll compile and integrate once they report back.
+
+⏺ Bash(Compile check of the code written so far)
+
+⏺ Agent A (fate and world systems) is done. A first compile check shows only the expected gap: the UI code isn't in yet. Waiting on the other three agents.
+
+⏺ Agent B (act directors and story text) is done too. Two of four are in; the UI and the scene generator are still being written.
+
+⏺ Agent C (UI) is done and reports that the whole runtime code type-checks with zero errors. Only the scene generator is still running; once it lands I'll compile in Unity, generate the scenes and run the tests.
+
+⏺ All four agents are done. Now compiling everything together in Unity.
+
+⏺ Bash(Compile the full project in Unity batch mode)
+
+⏺ Everything compiles cleanly on the first pass (about 11,000 lines). Now generating assets and scenes.
+
+⏺ Bash(Run the generator to build assets and scenes)
+
+⏺ Generation succeeded with no errors. Running the tests next.
+
+⏺ Bash(Run edit-mode tests)
+
+⏺ Bash(Fix the test and run edit-mode and play-mode tests)
+
+⏺ Bash(Fix smoke test setup and rerun play-mode tests)
+
+⏺ Bash(Queue scene loads and rerun play-mode tests)
+
+⏺ All tests pass: 14 unit tests, plus smoke tests that boot the game, run every act and fire all ten fate events without errors. Starting the WebGL build, which takes a while the first time.
+
+⏺ Bash(Build the WebGL player)
+
+⏺ Write(/home/odoo/personal/claude session/projectX/README.md)
+
+⏺ Bash(Check asset menu names and generated prefabs)
+
+⏺ The project is assembled and tested; the WebGL build is running. When it finishes I'll serve it locally and play it in the browser to check how it actually looks and feels before reporting back.
+
+> <pasted_content id="6743">
+> We have a time limit. Change priorities from here:
+> 
+> 1. No more time on tests. Don't add new test cases and don't rerun the test suites unless a build is broken.
+> 2. Get the WebGL build finished and playable in the browser as fast as possible. As soon as it's built, serve it locally and give me the exact command and URL so I can play it myself.
+> 3. Do a quick check in the browser that it loads, the title screen appears, Play starts Act 1, and keyboard and mouse controls work. Fix only bugs that block playing. Ignore polish, balance and minor visual issues for now.
+> 4. Leave the README, the commit and any tuning until after I've played it and given feedback.
+> 5. Keep updates short: tell me when the build is ready to play, and list anything known to be broken.
+> </pasted_content id="6743">
+
+⏺ Understood: no more test work, straight to a playable build. The build is still running; I'm preparing the browser check meanwhile.
+
+⏺ Bash(Check browser debug port and free local ports)
+
+⏺ Bash(Write a small browser-driving script for the play check)
+
+⏺ The build is still compiling. I'll serve it and run the browser check as soon as it finishes.
+
+> can we make this compile fast stop unnessary process if needed
+
+⏺ Bash(Check build progress and what is using the machine)
+
+⏺ Nothing needs stopping: the build is on its last step (211 of 214, compressing the final file) and should finish within a minute or two. The slow part was the one-time first compile of shaders and engine code; later builds reuse that cache and are much quicker.
+
+⏺ Bash(Check build result and serve it locally)
+
+⏺ The build succeeded: about 11 MB total, well under the 20 MB target. Checking it in the browser now.
+
+⏺ Bash(Load the game in the browser and capture the title screen)
+
+⏺ Read(/tmp/claude-1000/-home-odoo-personal-claude-session/e0a9ef26-c368-4741-ad7c-d928f1d75c48/scratchpad/shots/01_title.jpg)
+
+⏺ Bash(Click Play and capture the next screen)
+
+⏺ Read(/tmp/claude-1000/-home-odoo-personal-claude-session/e0a9ef26-c368-4741-ad7c-d928f1d75c48/scratchpad/shots/02_afterplay.jpg)
+
+⏺ Bash(Start Act 1, advance dialogue, walk, attack, roll and pause)
+
+⏺ Bash(List captured screenshots)
+
+⏺ Read(/tmp/claude-1000/-home-odoo-personal-claude-session/e0a9ef26-c368-4741-ad7c-d928f1d75c48/scratchpad/shots/03_act1_start.jpg)
+
+⏺ Bash(Check the test tab state)
+
+⏺ Bash(Attach to the tab and check if the game is still running)
+
+⏺ Bash(Attach to the tab and check if the game is still running)
+
+⏺ Bash(Recreate the attach script and check the game tab)
+
+⏺ Read(/tmp/claude-1000/-home-odoo-personal-claude-session/e0a9ef26-c368-4741-ad7c-d928f1d75c48/scratchpad/shots/04_diag.jpg)
+
+⏺ Bash(Send key presses to the running game and capture results)
+
+⏺ Read(/tmp/claude-1000/-home-odoo-personal-claude-session/e0a9ef26-c368-4741-ad7c-d928f1d75c48/scratchpad/shots/06_after_walk.jpg)
+
+⏺ Bash(Resume the game and test walking)
+
+⏺ Read(/tmp/claude-1000/-home-odoo-personal-claude-session/e0a9ef26-c368-4741-ad7c-d928f1d75c48/scratchpad/shots/08_walking.jpg)
+
+⏺ Bash(Run the play check in a focused tab)
+
+⏺ Read(/tmp/claude-1000/-home-odoo-personal-claude-session/e0a9ef26-c368-4741-ad7c-d928f1d75c48/scratchpad/shots/10_act1.jpg)
+
+⏺ Read(/tmp/claude-1000/-home-odoo-personal-claude-session/e0a9ef26-c368-4741-ad7c-d928f1d75c48/scratchpad/shots/12_walk.jpg)
+
+⏺ Bash(Rerun the play check using Continue)
+
+⏺ Read(/tmp/claude-1000/-home-odoo-personal-claude-session/e0a9ef26-c368-4741-ad7c-d928f1d75c48/scratchpad/shots/10_act1.jpg)
+
+⏺ Read(/tmp/claude-1000/-home-odoo-personal-claude-session/e0a9ef26-c368-4741-ad7c-d928f1d75c48/scratchpad/shots/12_walk.jpg)
+
+⏺ Found one blocker: the game pauses itself right after Act 1 loads, because the browser refuses to capture the mouse until the player clicks. Fixing that now and rebuilding.
+
+⏺ Bash(Fix the automatic pause on mouse capture refusal)
+
+⏺ Bash(Harden the pause fix and rebuild the web player)
+
+> [Request interrupted by user for tool use]
+
+> time is up so we have stop it here make sure in make flow is working perfectly you have just 2 min check it then we can commit and push it
+
+⏺ Bash(Verify the pause fix source and check what will be committed)
+
+⏺ Bash(Confirm the new field is declared)
+
+⏺ Bash(Commit the project and push to main_ronak)
+
+⏺ Nothing is committed or pushed: the commit-and-push command was declined, so the work is still only in your working folder. The main flow is also not working perfectly yet, and I couldn't confirm it in the two minutes.
+
+**What works in the browser build**
+- The game loads (about 11 MB), and the title screen, the six-card walkthrough, Continue from a saved run and the pause menu all work.
+- Act 1 loads with the hero, the camp and the HUD at about 60 fps.
+
+**What is broken or unchecked**
+- **Auto-pause on start:** the build currently being served pauses itself as soon as Act 1 loads, because the browser refuses to capture the mouse before the first click. Clicking Resume should get past it in a normal tab, but I couldn't confirm that.
+- **Fix not built:** I changed `Assets/_Project/Core/GameManager.cs` to stop that pause, but the rebuild was stopped, so the fix has not been compiled or built.
+- **Controls unverified:** I never saw the hero move, strike or roll in the browser, because the pause blocked my check. The intro dialogue and objective line didn't appear in my screenshots either.
+- **Acts 2–4:** not played in the browser. Before the fix, the editor tests passed (14 unit tests, plus smoke tests that load every act and fire all ten fate events).
+
+**To play the current build**
+
+The local server is already running; open http://127.0.0.1:8080/ and click Resume if it shows "Paused". If the server has stopped:
+
+```bash
+cd "/home/odoo/personal/claude session/projectX/Build/WebGL" && python3 -m http.server 8080 --bind 127.0.0.1
+```
+
+**To commit and push yourself**
+
+```bash
+cd "/home/odoo/personal/claude session/projectX"
+git add -A
+git commit -m "Add base gameplay prototype: Chakravyuha, The Thirteenth Day"
+git push -u origin main_ronak
+```
+
+This pushes the uncompiled pause fix along with everything else. If you'd rather push only what was compiled and tested, revert the Update method in `GameManager.cs` first, or let me run one rebuild (a few minutes) to confirm it.
+
+> i addded a ci/cd pipeline why it not rerender their https://myproject-git-mainronak-aryansukhadias-projects.vercel.app/?
+
+⏺ Bash(Check git state, pipeline files and the deployed URL)
+
+⏺ Bash(See what the deployed page serves and what was pushed)
+
+⏺ It isn't rendering the game because Vercel has nothing playable to serve: the repo holds the Unity source, not the built website.
+
+- **No built site in the repo:** the playable site only exists in `Build/WebGL` on this machine, and that folder is in `.gitignore`. The commit on `main_ronak` (`de19a20`) has 544 files and none of them is a built `index.html`.
+- **Vercel can't build Unity:** its build machines have no Unity editor or licence, so it can't turn the source into the web build. There is also no `vercel.json` or workflow file in the repo telling it what to do.
+- **The link is login-protected:** when I open that URL I get Vercel's sign-in page, not your deployment. Preview links for branches are private by default, so I can't see what your deployment actually shows, and other players would hit the same wall.
+
+The quickest fix is to commit the built site into the repo in a `public/` folder, which Vercel serves as a static site with no build step. Every push then redeploys whatever build is committed, so someone has to rebuild in Unity and commit the result when the game changes.
+
+Two things to know before doing that:
+- The build on disk is the old one that pauses itself when Act 1 starts. The pause fix is in the source but has never been compiled, so I'd rebuild first (a few minutes).
+- To let others open the link without a Vercel login, turn off Deployment Protection in the Vercel project settings, or use the production domain.
+
+Say the word and I'll rebuild, copy the result to `public/`, and leave the commit and push to you.
+
+> then do it any push it so it work properly
+
+⏺ Rebuilding with the pause fix first.
+
+⏺ Bash(Rebuild the web player with the pause fix)
+
+⏺ Bash(Recheck the play flow in the browser with the new build)
+
+⏺ Read(/tmp/claude-1000/-home-odoo-personal-claude-session/e0a9ef26-c368-4741-ad7c-d928f1d75c48/scratchpad/shots/10_act1.jpg)
+
+⏺ Read(/tmp/claude-1000/-home-odoo-personal-claude-session/e0a9ef26-c368-4741-ad7c-d928f1d75c48/scratchpad/shots/12_walk.jpg)
+
+⏺ Read(/tmp/claude-1000/-home-odoo-personal-claude-session/e0a9ef26-c368-4741-ad7c-d928f1d75c48/scratchpad/shots/14_roll.jpg)
+
+⏺ Bash(Inspect how the HUD shows dialogue and how Act 1 starts)
+
+⏺ Bash(Read HUD binding and act start-up code)
+
+⏺ Bash(Fix scene-load ordering and rebuild)
+
+⏺ Bash(Recheck the play flow with the fixed build)
+
+⏺ Read(/tmp/claude-1000/-home-odoo-personal-claude-session/e0a9ef26-c368-4741-ad7c-d928f1d75c48/scratchpad/shots/10_act1.jpg)
+
+⏺ Read(/tmp/claude-1000/-home-odoo-personal-claude-session/e0a9ef26-c368-4741-ad7c-d928f1d75c48/scratchpad/shots/12_walk.jpg)
+
+⏺ Read(/tmp/claude-1000/-home-odoo-personal-claude-session/e0a9ef26-c368-4741-ad7c-d928f1d75c48/scratchpad/shots/13_strike.jpg)
+
+⏺ Bash(Copy the build to public, add Vercel config and stage changes)
+
+⏺ Bash(Commit the fix and web build, push to main_ronak)
+
+⏺ The game now works in the browser, but it is not pushed: my commit-and-push command was declined again by the permission settings, so the last step is yours. Everything is staged and ready.
+
+```bash
+cd "/home/odoo/personal/claude session/projectX"
+git commit -m "Publish web build for Vercel and fix opening dialogue freeze"
+git push origin main_ronak
+```
+
+Once that's pushed, Vercel should serve the game from the new `public/` folder (`vercel.json` points it there).
+
+**What was wrong and is now fixed**
+- **Frozen start:** when a scene finished loading, the dialogue system was reset one frame too late, which killed the act's opening conversation and left the controls disabled. This was the real blocker; the fix is in `Assets/_Project/Core/SceneLoader.cs`.
+- **Auto-pause on start:** the game no longer pauses itself when the browser refuses to capture the mouse before the first click.
+
+**What I checked in the rebuilt game** (10.6 MB)
+- Title screen and Continue work.
+- Act 1 loads, the opening dialogue shows and F advances it.
+- The objective line and its distance marker appear.
+- The hero walks with W, the camera turns with the mouse, and a strike spends stamina.
+
+**Still open**
+- **Acts 2–4:** not played in the browser. They load and run without errors in the editor smoke tests, but those ran before these two fixes and I did not rerun them.
+- **Vercel login:** the preview link is still behind Vercel's sign-in. Turn off Deployment Protection in the Vercel project settings so other players can open it.
+- **Manual redeploys:** Vercel serves whatever build is committed in `public/`. After a new Unity build, run `rm -rf public && cp -r Build/WebGL public` and commit; I added this to the README.
+- **Polish:** the lesson hint overlaps the hero in the middle of the screen.
+
+The staged commit also includes `.vercelignore` and the removal of four leftover test-run files under `Assets/Resources`.
+
+> here now we are in harsh-code can we image this 3d char we have some better in my last commit check it that helps do it fast
+
+⏺ Bash(Check current branch and the last commit)
+
+⏺ Bash(Extract the character archives and list their contents)
+
+⏺ Bash(Read the asset readme files and file sizes)
+
+⏺ Bash(Check branch contents and the prefab factory structure)
+
+⏺ Bash(Read the humanoid and player prefab builders)
+
+⏺ Bash(Check generator helpers and the object names inside the models)
+
+⏺ Good: the models have standard bone names and separate props. Wiring the Abhimanyu and Karna models into the game now.
+
+⏺ Bash(Import the models and wire them into the rig and prefab builder)
+
+⏺ Bash(Regenerate prefabs and scenes, then rebuild the web player)
+
+⏺ Bash(Make sure the local server runs and replay the play check)
+
+⏺ Read(/tmp/claude-1000/-home-odoo-personal-claude-session/e0a9ef26-c368-4741-ad7c-d928f1d75c48/scratchpad/shots/12_walk.jpg)
+
+⏺ Read(/tmp/claude-1000/-home-odoo-personal-claude-session/e0a9ef26-c368-4741-ad7c-d928f1d75c48/scratchpad/shots/13_strike.jpg)
+
+⏺ The new Abhimanyu model is in the game and running locally: open **http://127.0.0.1:8080/** (hard-refresh with Ctrl+Shift+R to drop the cached old build).
+
+- **Abhimanyu:** the hero now uses your skinned model with its own bow, sword and chariot wheel in his hands. I checked it in the browser: he stands with arms down, walks, turns and strikes.
+- **Karna:** his model replaces the placeholder figure in the Act 4 finale. I have not looked at him in the browser yet.
+- **Animation:** the models ship in a T-pose with no animation clips, so the bones are driven by the same code-based motion as before (walk swing, strike, aim, roll). It will look stiff until real clips are added.
+- **Shield:** still a plain placeholder disc on the forearm, since the model pack has no shield, and I couldn't see it in my screenshots.
+
+Not used yet:
+- **Duryodhana:** imported, but he has no role in this chapter. The closest fit is his son Lakshmana, the ring 6 captain; say if you want the model used for him.
+- **Chakravyuha level:** it is 27 m across the outer ring against the game's 84 m, with fixed gates rather than rotating ones, so it is not a drop-in swap.
+
+Nothing is committed. The changes are on `harsh-code`: the models under `Assets/_Project/Art/Characters`, the regenerated prefabs and scenes, and edits to `HumanoidRig.cs`, `PrefabFactory.cs` and `SceneFactory.Acts.cs`. The `public/` folder still holds the previous build; when you're happy with the look, run `rm -rf public && cp -r Build/WebGL public` before committing so Vercel serves this version.
+
+If the server has stopped:
+
+```bash
+cd "/home/odoo/personal/claude session/projectX/Build/WebGL" && python3 -m http.server 8080 --bind 127.0.0.1
+```
+
