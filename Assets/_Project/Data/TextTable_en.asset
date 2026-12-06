@@ -1,0 +1,391 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a35c63e43f27cdd9ca1d0ba57b08c611, type: 3}
+  m_Name: TextTable_en
+  m_EditorClassIdentifier: ProjectX.Runtime::ProjectX.Core.TextTable
+  entries:
+  - key: prompt.interact
+    text: Act
+  - key: prompt.talk
+    text: Talk to {0}
+  - key: prompt.mount
+    text: Mount the chariot
+  - key: prompt.dismount
+    text: Step down from the chariot
+  - key: insight.locked
+    text: You reach for a memory, but nothing comes. Find the lotus echoes in the
+      camp.
+  - key: insight.active
+    text: 'Insight: the captain''s weak point is marked.'
+  - key: insight.nothing
+    text: Insight finds no captain nearby.
+  - key: label.captain
+    text: Ring Captain
+  - key: label.drivenBack
+    text: '{0} (driven back)'
+  - key: toast.checkpoint
+    text: Checkpoint reached. Health restored.
+  - key: toast.echo
+    text: Womb memory {0} of 3 recovered. Insight grows.
+  - key: toast.banner
+    text: Fallen banner raised ({0}). Honour gained.
+  - key: toast.lore
+    text: An echo in the dust. Honour gained.
+  - key: name.yudhishthira
+    text: Yudhishthira
+  - key: name.bhima
+    text: Bhima
+  - key: name.sumitra
+    text: Sumitra
+  - key: name.uttara
+    text: Uttara
+  - key: name.wounded
+    text: the wounded soldier
+  - key: prompt.rescue
+    text: Help {0}
+  - key: prompt.wheel
+    text: Lift the chariot wheel
+  - key: lesson.move
+    text: Move with the stick or WASD. Hold {0} to run. {1} to jump.
+  - key: lesson.melee
+    text: '{0} to strike. Keep holding for a heavy blow.'
+  - key: lesson.block
+    text: Hold {0} to raise your shield. Blows from the front lose their force.
+  - key: lesson.dodge
+    text: '{0} to roll. Nothing can touch you mid-roll.'
+  - key: lesson.bow
+    text: Hold {0} to aim. Hold {1} to draw, release to loose. A full draw hits hardest.
+  - key: lesson.mount
+    text: '{0} to mount the chariot.'
+  - key: lesson.chariot
+    text: Forward and back to drive, left and right to steer. Hold {0} to draw the
+      bow as you ride.
+  - key: lesson.rideout
+    text: Mount the chariot with {0} and ride out through the north gate.
+  - key: obj.act1.yudhishthira
+    text: Speak with Yudhishthira at the command tent
+  - key: obj.act1.bhima
+    text: Train with Bhima at the practice ground
+  - key: obj.act1.dummies
+    text: Break the training dummies ({0}/{1})
+  - key: obj.act1.block
+    text: Raise your shield and hold it
+  - key: obj.act1.dodge
+    text: Roll clear
+  - key: obj.act1.targets
+    text: Shoot the archery targets ({0}/{1})
+  - key: obj.act1.sumitra
+    text: Meet Sumitra at the chariot
+  - key: obj.act1.mount
+    text: Mount the chariot
+  - key: obj.act1.flags
+    text: Drive through the flags ({0}/{1})
+  - key: obj.act1.return
+    text: Return to Yudhishthira
+  - key: obj.act1.rideout
+    text: Ride out through the north gate
+  - key: toast.keepsake
+    text: 'Uttara''s keepsake: your health is raised.'
+  - key: obj.act2.drive
+    text: Drive to the Chakravyuha
+  - key: obj.act2.breakgate
+    text: Break the outer gate
+  - key: obj.act2.enter
+    text: Enter the breach
+  - key: lesson.gate
+    text: Arrows weaken the gate. Hold {0} to draw as you ride, or ram it at full
+      speed.
+  - key: toast.rescued
+    text: A soldier lives because you stopped. Honour gained.
+  - key: obj.act3.captain
+    text: 'Ring {0}: bring down the ring captain'
+  - key: obj.act3.named
+    text: Face {0}
+  - key: obj.act3.gate
+    text: Pass the gate when it aligns
+  - key: lesson.gate.align
+    text: The gate is unlocked. Wait for the turning wall to line up with it, then
+      run through. The conch sounds when it opens.
+  - key: toast.ring.cleared
+    text: Ring {0} of {1} broken. Progress saved.
+  - key: obj.act4.p1
+    text: Hold the centre from your chariot
+  - key: obj.act4.p2
+    text: Fight on foot with your bow
+  - key: obj.act4.p3
+    text: Hold them with sword and shield
+  - key: obj.act4.wheel
+    text: Take up the chariot wheel
+  - key: obj.act4.p4
+    text: Fight on with the wheel
+  - key: obj.act4.p5
+    text: Stand
+  - key: toast.act4.strike
+    text: '{0} takes aim.'
+  - key: toast.act4.chariot
+    text: Your charioteer and horses are gone. You fight on foot.
+  - key: toast.act4.bow
+    text: Your bow is broken.
+  - key: toast.act4.shield
+    text: Your shield is shattered.
+  - key: toast.act4.sword
+    text: Your sword is broken.
+  - key: toast.act4.wheel
+    text: The wheel is slow and heavy, and it sweeps all around you. {0} to swing.
+  - key: toast.act4.unarmed
+    text: The wheel is shattered. You have your hands.
+  - key: loading.tip1
+    text: '"Today, you break the unbreakable."'
+  - key: loading.tip2
+    text: The gates of the Chakravyuha open only when the rings align. Listen for
+      the conch.
+  - key: loading.tip3
+    text: A roll passes through a blow that a shield cannot stop.
+  - key: loading.tip4
+    text: Abhimanyu learned the way in before he was born. No one taught him the
+      way out.
+  - key: loading.tip5
+    text: A full draw of the bow flies faster and strikes harder. A quick tap is
+      a weak shot.
+  - key: loading.tip6
+    text: Find the lotus echoes in the camp. They wake a memory that marks the ring
+      captains.
+  - key: title.kicker
+    text: "KURUKSHETRA \xB7 DAY 13"
+  - key: title.name
+    text: Chakravyuha
+  - key: title.subtitle
+    text: The Thirteenth Day
+  - key: title.story1
+    text: 'Drona has raised the Chakravyuha: seven turning rings that no army can
+      break.'
+  - key: title.story2
+    text: Arjuna, who knows its secret, has been lured to the far side of the field.
+  - key: title.story3
+    text: You are Abhimanyu, his son, sixteen years old. You know the way in. You
+      were never told the way out.
+  - key: title.play
+    text: Play
+  - key: title.newgame
+    text: New game
+  - key: title.continue
+    text: Continue
+  - key: title.how
+    text: How to play
+  - key: title.footer
+    text: Prototype build. Progress is saved in this browser.
+  - key: title.lamps
+    text: 'Lamps lit for Abhimanyu on this device: {0}'
+  - key: walk.skip
+    text: Skip
+  - key: walk.back
+    text: Back
+  - key: walk.next
+    text: Next
+  - key: walk.begin
+    text: Begin
+  - key: walk.counter
+    text: '{0} OF {1}'
+  - key: walk.1.title
+    text: Who you are
+  - key: walk.1.body
+    text: Abhimanyu, 16, son of Arjuna. Only you can open the Chakravyuha for the
+      Pandava army.
+  - key: walk.1.quote
+    text: '"Today, you break the unbreakable."'
+  - key: walk.2.title
+    text: The Chakravyuha
+  - key: walk.2.body
+    text: Seven rings turn around the centre. Defeat each ring's captain to unlock
+      its gate.
+  - key: walk.2.quote
+    text: '"Push inward when the gates align."'
+  - key: walk.3.title
+    text: Move and look
+  - key: walk.3.body
+    text: These are the controls for the device you are using. They are also in the
+      pause menu.
+  - key: walk.3.quote
+    text: '"The camera stays behind you. Turn it to turn the fight."'
+  - key: walk.4.title
+    text: Fight
+  - key: walk.4.body
+    text: Bow at range, sword up close, shield to block, roll to escape. Hold the
+      strike for a heavy blow.
+  - key: walk.4.quote
+    text: '"You will lose weapons. Adapt."'
+  - key: walk.5.title
+    text: Fate
+  - key: walk.5.body
+    text: 'A banner announces each turn of fate: a conch, a dust storm, a maddened
+      elephant. No two runs are the same.'
+  - key: walk.5.quote
+    text: '"The battlefield changes. Read the signs."'
+  - key: walk.6.title
+    text: Curiosity
+  - key: walk.6.body
+    text: Glowing lotuses hide in the camp. Each one wakes a memory and strengthens
+      your Insight.
+  - key: walk.6.quote
+    text: '"Listen for your mother''s memory."'
+  - key: ctrl.move
+    text: Move
+  - key: ctrl.look
+    text: Look
+  - key: ctrl.sprint
+    text: Run
+  - key: ctrl.jump
+    text: Jump
+  - key: ctrl.dodge
+    text: Dodge roll
+  - key: ctrl.attack
+    text: Strike, or draw the bow while aiming
+  - key: ctrl.aim
+    text: Aim the bow (hold)
+  - key: ctrl.block
+    text: Raise the shield (hold)
+  - key: ctrl.interact
+    text: Talk, mount, pick up
+  - key: ctrl.special
+    text: Insight
+  - key: ctrl.heavy
+    text: Heavy strike
+  - key: ctrl.hold
+    text: Hold {0}
+  - key: ctrl.pause
+    text: Pause
+  - key: ctrl.chariot
+    text: 'Chariot: forward and back drive, left and right steer. The bow works while
+      you ride.'
+  - key: ctrl.kbm.move
+    text: W A S D
+  - key: ctrl.kbm.look
+    text: Mouse
+  - key: ctrl.kbm.pause
+    text: Esc / P
+  - key: ctrl.pad.move
+    text: Left stick
+  - key: ctrl.pad.look
+    text: Right stick
+  - key: ctrl.pad.pause
+    text: Start
+  - key: ctrl.touch.move
+    text: Left thumb
+  - key: ctrl.touch.look
+    text: Drag right side
+  - key: ctrl.touch.pause
+    text: Pause button
+  - key: hud.hint.attack
+    text: Strike
+  - key: hud.hint.aim
+    text: Aim bow
+  - key: hud.hint.dodge
+    text: Roll
+  - key: hud.hint.block
+    text: Shield
+  - key: hud.hint.special
+    text: Insight
+  - key: hud.fallen
+    text: You have fallen
+  - key: hud.honour
+    text: Honour {0}
+  - key: hud.ring
+    text: Ring {0} of {1}
+  - key: hud.continue
+    text: '{0} to continue'
+  - key: hud.continue.touch
+    text: Tap to continue
+  - key: hud.gate.open
+    text: Gate open
+  - key: hud.gate.in
+    text: Gate aligns in {0}s
+  - key: hud.metres
+    text: '{0} m'
+  - key: pause.title
+    text: Paused
+  - key: pause.resume
+    text: Resume
+  - key: pause.controls
+    text: Controls
+  - key: pause.walkthrough
+    text: How to play
+  - key: pause.restart
+    text: Restart from last checkpoint
+  - key: pause.settings
+    text: Settings
+  - key: pause.quit
+    text: Quit to title
+  - key: pause.back
+    text: Back
+  - key: pause.seed
+    text: 'Fate seed of this run: {0}'
+  - key: settings.master
+    text: Volume
+  - key: settings.music
+    text: Music
+  - key: settings.sensitivity
+    text: Look sensitivity
+  - key: settings.invert
+    text: Invert vertical look
+  - key: settings.subtitles
+    text: Subtitles for narration
+  - key: settings.quality
+    text: 'Graphics quality: {0}'
+  - key: results.kicker
+    text: THE THIRTEENTH DAY ENDS
+  - key: results.title
+    text: Abhimanyu has fallen
+  - key: results.epitaph
+    text: He could not be beaten in a fair fight, so six great warriors broke the
+      rules of war. This is what he did before the end.
+  - key: results.held
+    text: Time held at the centre
+  - key: results.warriors
+    text: Warriors defeated
+  - key: results.named
+    text: Named warriors defeated
+  - key: results.maharathis
+    text: Maharathis driven back
+  - key: results.echoes
+    text: Womb memories found
+  - key: results.outof
+    text: '{0} of {1}'
+  - key: results.fate
+    text: Fate events survived
+  - key: results.time
+    text: Time played
+  - key: results.deaths
+    text: Times fallen before the centre
+  - key: results.honour
+    text: Honour
+  - key: results.lamp
+    text: Light a lamp for Abhimanyu
+  - key: results.totitle
+    text: Return to title
+  - key: results.lamps
+    text: 'Lamps lit on this device: {0}'
+  - key: results.nolamp
+    text: No lamp has been lit yet.
+  - key: touch.attack
+    text: Strike
+  - key: touch.bow
+    text: Bow
+  - key: touch.jump
+    text: Jump
+  - key: touch.dodge
+    text: Roll
+  - key: touch.block
+    text: Shield
+  - key: touch.interact
+    text: Act
+  - key: touch.special
+    text: Insight

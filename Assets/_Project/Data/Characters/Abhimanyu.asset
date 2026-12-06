@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2925270d4ae03950a5a0d04d23e753e, type: 3}
+  m_Name: Abhimanyu
+  m_EditorClassIdentifier: ProjectX.Runtime::ProjectX.Characters.CharacterDefinition
+  id: abhimanyu
+  displayName: Abhimanyu
+  prefab: {fileID: 4523498512033464633, guid: 84c868c65be9c7b9aba9ae20421e90b3, type: 3}
+  maxHealth: 120
+  maxStamina: 100
+  staminaRegen: 20
+  walkSpeed: 4.6
+  sprintSpeed: 7.6
+  sprintCostPerSecond: 9
+  jumpHeight: 1.3
+  dodgeSpeed: 10.5
+  dodgeDuration: 0.42
+  dodgeCost: 22
+  weapons:
+  - {fileID: 11400000, guid: 9cb972539a16ff389bcc46a0e52269d8, type: 2}
+  - {fileID: 11400000, guid: d0ee964247a27b89e9bd86c9ec9a7f2d, type: 2}
+  - {fileID: 11400000, guid: c3627cb6c62b01c13bf734cc273d76ab, type: 2}
+  - {fileID: 11400000, guid: 1000c2c372a4f7e44a717da054e4c570, type: 2}
+  - {fileID: 11400000, guid: 88e148a68e371ffed80a9b2a5db4ee1b, type: 2}

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a488139ae4c6012cfae0410d6e7bc0c7, type: 3}
+  m_Name: act1_sumitra_intro
+  m_EditorClassIdentifier: ProjectX.Runtime::ProjectX.Story.DialogueDefinition
+  id: act1.sumitra.intro
+  lines:
+  - speaker: Sumitra
+    text: Prince. The horses are fed and the axle is sound.
+  - speaker: Sumitra
+    text: I will say this once, because it is my duty. This is a heavy task, and
+      Drona is no ordinary enemy. Think before you ride.
+  - speaker: Abhimanyu
+    text: I have thought, Sumitra. Take the reins with me. Let us see how she turns.
+  - speaker: Sumitra
+    text: As you say. Climb up and take her through the flags.

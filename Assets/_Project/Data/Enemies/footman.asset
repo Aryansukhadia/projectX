@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49e671af861bddf538812a5ed48693ae, type: 3}
+  m_Name: footman
+  m_EditorClassIdentifier: ProjectX.Runtime::ProjectX.Combat.EnemyDefinition
+  id: footman
+  displayName: Kaurava footman
+  kind: 0
+  prefab: {fileID: 1166168880208258169, guid: 422e543ef2f79aa3b8edefafcf46f7f7, type: 3}
+  named: 0
+  maxHealth: 40
+  moveSpeed: 3.6
+  damage: 9
+  attackRange: 1.9
+  attackCooldown: 1.7
+  windup: 0.5
+  knockback: 3
+  aggroRange: 22
+  honour: 5
+  preferredRange: 14
+  arrowSpeed: 26
+  spread: 3.5

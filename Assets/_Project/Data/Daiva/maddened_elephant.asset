@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14dc3a107d45b4afa9da6e654830a2f5, type: 3}
+  m_Name: maddened_elephant
+  m_EditorClassIdentifier: ProjectX.Runtime::ProjectX.Daiva.DaivaEvent
+  id: maddened_elephant
+  title: Maddened Elephant
+  line: A war elephant has broken its chains. Get out of its path.
+  icon: 3
+  sound: 11
+  weight: 1
+  cooldown: 90
+  duration: 8
+  inField: 1
+  inVyuha: 1
+  minRing: 0
+  maxRing: 99
+  requiresMounted: 0
+  effect: 3
+  magnitude: 1
+  prefab: {fileID: 2059524764436492607, guid: 8c203457de54c45cb8b73cbcb6dc76c8, type: 3}
+  spawnDefinition: {fileID: 0}
+  spawnCount: 0
+  dialogueId: 

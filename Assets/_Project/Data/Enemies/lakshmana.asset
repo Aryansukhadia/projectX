@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49e671af861bddf538812a5ed48693ae, type: 3}
+  m_Name: lakshmana
+  m_EditorClassIdentifier: ProjectX.Runtime::ProjectX.Combat.EnemyDefinition
+  id: lakshmana
+  displayName: Lakshmana, son of Duryodhana
+  kind: 0
+  prefab: {fileID: 4851554033397501000, guid: 116b17bf21eca3056abbc7f62736d608, type: 3}
+  named: 1
+  maxHealth: 320
+  moveSpeed: 4.3
+  damage: 16
+  attackRange: 2.1
+  attackCooldown: 1.2
+  windup: 0.45
+  knockback: 5
+  aggroRange: 30
+  honour: 80
+  preferredRange: 14
+  arrowSpeed: 26
+  spread: 3.5

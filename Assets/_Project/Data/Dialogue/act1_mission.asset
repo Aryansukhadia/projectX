@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a488139ae4c6012cfae0410d6e7bc0c7, type: 3}
+  m_Name: act1_mission
+  m_EditorClassIdentifier: ProjectX.Runtime::ProjectX.Story.DialogueDefinition
+  id: act1.mission
+  lines:
+  - speaker: Yudhishthira
+    text: Abhimanyu. Come closer, child.
+  - speaker: Yudhishthira
+    text: Drona has drawn up his army as the Chakravyuha. Seven turning rings of
+      men. It grinds our soldiers down and nothing we send comes back.
+  - speaker: Yudhishthira
+    text: Only four of us know how to break it. Your father and Krishna are far away.
+      Pradyumna is not here. That leaves you.
+  - speaker: Abhimanyu
+    text: I know the way in. I heard my father teach it to my mother before I was
+      born.
+  - speaker: Abhimanyu
+    text: But she fell asleep before he told her the way out. I never learned it.
+  - speaker: Yudhishthira
+    text: Then open the way, and we will be one step behind you. Bhima and all our
+      host will hold the breach. You will not need a way out.
+  - speaker: Abhimanyu
+    text: Then today I break the unbreakable.
+  - speaker: Yudhishthira
+    text: Go to Bhima first. He will see that your arm is ready. Then to Sumitra,
+      who drives your chariot.

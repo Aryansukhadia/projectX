@@ -1,0 +1,4 @@
+<linker>
+  <!-- High managed stripping removes types only reached through serialisation. Keep the game assembly whole. -->
+  <assembly fullname="ProjectX.Runtime" preserve="all"/>
+</linker>

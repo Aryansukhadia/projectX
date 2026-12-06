@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87e1ea01338b39ae7b41de3454268886, type: 3}
+  m_Name: Chariot_wheel
+  m_EditorClassIdentifier: ProjectX.Runtime::ProjectX.Combat.WeaponDefinition
+  id: wheel
+  displayName: Chariot wheel
+  type: 3
+  damage: 30
+  heavyMultiplier: 1.8
+  range: 2.9
+  arc: 360
+  lightDuration: 0.55
+  heavyDuration: 0.95
+  staminaCost: 10
+  knockback: 7
+  drawTime: 0.65
+  minArrowSpeed: 24
+  maxArrowSpeed: 52

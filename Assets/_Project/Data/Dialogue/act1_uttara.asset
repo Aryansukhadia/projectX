@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a488139ae4c6012cfae0410d6e7bc0c7, type: 3}
+  m_Name: act1_uttara
+  m_EditorClassIdentifier: ProjectX.Runtime::ProjectX.Story.DialogueDefinition
+  id: act1.uttara
+  lines:
+  - speaker: Uttara
+    text: They told me before you did. You are going into the wheel.
+  - speaker: Abhimanyu
+    text: Only to open it. The others follow me in.
+  - speaker: Uttara
+    text: Then take this. It is the thread from our wedding. I have tied a knot in
+      it for each of us. Three knots.
+  - speaker: Abhimanyu
+    text: Three?
+  - speaker: Uttara
+    text: Come back and I will tell you.
+  - speaker: 
+    text: You tie the thread around your wrist.

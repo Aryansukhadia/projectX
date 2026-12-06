@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29f7a426cdd27a01aa63da315c821b0c, type: 3}
+  m_Name: Chakravyuha
+  m_EditorClassIdentifier: ProjectX.Runtime::ProjectX.Story.ChapterDefinition
+  id: chakravyuha
+  title: 'Chakravyuha: The Thirteenth Day'
+  summary: Day 13 of the war. Abhimanyu, sixteen, breaks into the formation no one
+    else can enter. He knows the way in. No one ever told him the way out.
+  character: {fileID: 11400000, guid: e8650042d96cb536fab80421a7cd2e47, type: 2}
+  scenes:
+  - Act1_Camp
+  - Act2_Field
+  - Act3_Vyuha
+  - Act4_Centre
+  daivaPool:
+  - {fileID: 11400000, guid: a75257be04579ef24a6e3e5a9cefd4cc, type: 2}
+  - {fileID: 11400000, guid: 891d8f8c0feb8035b92271d5d3af1a7e, type: 2}
+  - {fileID: 11400000, guid: 899010c62291e1fd49ebdc4e1e53cd92, type: 2}
+  - {fileID: 11400000, guid: 786dc89dcbbba30ceafbf720c7b9983c, type: 2}
+  - {fileID: 11400000, guid: e3f46d37126c8bcc1ab79fa4e948e055, type: 2}
+  - {fileID: 11400000, guid: 61eb09534831bf6e1a58d881d27dfa6f, type: 2}
+  - {fileID: 11400000, guid: 85531312451837e76af366c84ac92b37, type: 2}
+  - {fileID: 11400000, guid: 3a43676f2074742c998d15dfc15f5bcb, type: 2}
+  - {fileID: 11400000, guid: c1081194367958bbf88a253927732f46, type: 2}
+  - {fileID: 11400000, guid: 6e1a6074882f373a7870c9974e5263cc, type: 2}
+  daivaMinInterval: 45
+  daivaMaxInterval: 90
