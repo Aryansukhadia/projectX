@@ -60,8 +60,8 @@ namespace ProjectX.Core
             }
             view?.SetProgress(1f);
 
-            // One frame for the new scene's directors to spawn the player and place the camera.
-            yield return null;
+            // Tell listeners before the new scene's director starts its story. They reset per-scene state
+            // (dialogue, cutscenes, fate), and doing that a frame later would cut off the act's opening lines.
             IsLoading = false;
             SceneLoaded?.Invoke(sceneName);
             if (pending != null)
@@ -71,6 +71,8 @@ namespace ProjectX.Core
                 StartCoroutine(LoadRoutine(next));
                 yield break;
             }
+            // One frame for the director to spawn the player and place the camera before the fade lifts.
+            yield return null;
             if (view != null) yield return view.Reveal(0.45f);
         }
     }
