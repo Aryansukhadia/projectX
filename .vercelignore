@@ -1,0 +1,5 @@
+# Vercel only serves the prebuilt game in public/. The Unity source is not needed there.
+Assets
+Packages
+ProjectSettings
+docs

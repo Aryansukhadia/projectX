@@ -52,6 +52,15 @@ cd Build/WebGL && python3 -m http.server 8080
 # open http://localhost:8080
 ```
 
+### Deploying (Vercel)
+
+Vercel cannot run Unity, so it serves the prebuilt game committed in `public/` (see `vercel.json`).
+After a new build, refresh that folder and commit it:
+
+```bash
+rm -rf public && cp -r Build/WebGL public
+```
+
 ## Tests
 
 ```bash
