@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a488139ae4c6012cfae0410d6e7bc0c7, type: 3}
+  m_Name: act4_dushasana
+  m_EditorClassIdentifier: ProjectX.Runtime::ProjectX.Story.DialogueDefinition
+  id: act4.dushasana
+  lines:
+  - speaker: 
+    text: A seventh warrior steps into the ring, mace in hand. He is not one of the
+      six. He is the son of Dushasana.
+  - speaker: Dushasana's son
+    text: You have no chariot, no bow, no sword. Yield, son of Arjuna.
+  - speaker: Abhimanyu
+    text: I have my hands. And I have not finished.

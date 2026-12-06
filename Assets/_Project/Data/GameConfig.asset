@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fcbd055f580d41ffb615f04eaa711d0, type: 3}
+  m_Name: GameConfig
+  m_EditorClassIdentifier: ProjectX.Runtime::ProjectX.Core.GameConfig
+  startChapter: {fileID: 11400000, guid: dd19b073691e49187a48cc1078fe194b, type: 2}
+  chapters:
+  - {fileID: 11400000, guid: dd19b073691e49187a48cc1078fe194b, type: 2}
+  dialogueLibrary: {fileID: 11400000, guid: 5315c5b67647a00138f3d6a4fcceb5aa, type: 2}
+  textTable: {fileID: 11400000, guid: 49a818381180185a0a7efee885677006, type: 2}
+  titleScene: Title
+  inputActions: {fileID: -944628639613478452, guid: fcc70bf4b2310e55993c8025af28d2c0, type: 3}
+  panelSettings: {fileID: 11400000, guid: ddd9b09bf7c225e4594cb7f86e17c01f, type: 2}
+  styleSheet: {fileID: 7433441132597879392, guid: 3fb72251f07cc34128ba988f5241f684, type: 3}
+  cameraRigPrefab: {fileID: 6389869138844946931, guid: 41174222a06961a1d8d487a8cb6807e4, type: 3}
+  arrowPrefab: {fileID: 5877072365212062744, guid: f493a2b7eab433ec7b91b72393525827, type: 3}
+  daivaSeed: 0

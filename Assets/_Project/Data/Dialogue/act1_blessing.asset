@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a488139ae4c6012cfae0410d6e7bc0c7, type: 3}
+  m_Name: act1_blessing
+  m_EditorClassIdentifier: ProjectX.Runtime::ProjectX.Story.DialogueDefinition
+  id: act1.blessing
+  lines:
+  - speaker: Yudhishthira
+    text: You are ready. I can see it.
+  - speaker: Yudhishthira
+    text: Break the first ring and do not look back. We follow through the gap you
+      make.
+  - speaker: Abhimanyu
+    text: Give me your blessing, uncle.
+  - speaker: Yudhishthira
+    text: May your strength grow with every step, son of Subhadra. Ride.

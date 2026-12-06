@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14dc3a107d45b4afa9da6e654830a2f5, type: 3}
+  m_Name: gandivas_twang
+  m_EditorClassIdentifier: ProjectX.Runtime::ProjectX.Daiva.DaivaEvent
+  id: gandivas_twang
+  title: Gandiva's Twang
+  line: Your father's bow sings in the south. Strike as he would.
+  icon: 1
+  sound: 4
+  weight: 1
+  cooldown: 110
+  duration: 15
+  inField: 1
+  inVyuha: 1
+  minRing: 0
+  maxRing: 99
+  requiresMounted: 0
+  effect: 1
+  magnitude: 1.4
+  prefab: {fileID: 0}
+  spawnDefinition: {fileID: 0}
+  spawnCount: 0
+  dialogueId: 

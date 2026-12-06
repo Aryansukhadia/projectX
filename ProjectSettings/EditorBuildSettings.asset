@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/_Project/Scenes/Boot.unity
+    guid: 8ba5a41c4e5314812b84e8e964393120
+  - enabled: 1
+    path: Assets/_Project/Scenes/Title.unity
+    guid: 12d0c5cb656133a21bd197b51ba9e16c
+  - enabled: 1
+    path: Assets/_Project/Scenes/Act1_Camp.unity
+    guid: 66ae2ad9cebbc3f16981cca301baee9f
+  - enabled: 1
+    path: Assets/_Project/Scenes/Act2_Field.unity
+    guid: bb0ed330137d0a5728d4125361c8d857
+  - enabled: 1
+    path: Assets/_Project/Scenes/Act3_Vyuha.unity
+    guid: 8c89b5098ed4b2645ae4cfeb27cc315c
+  - enabled: 1
+    path: Assets/_Project/Scenes/Act4_Centre.unity
+    guid: 647e29d03a62de4d1850cfd0703b7927
+  m_configObjects: {}
+  m_UseUCBPForAssetBundles: 0

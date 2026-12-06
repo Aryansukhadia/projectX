@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a488139ae4c6012cfae0410d6e7bc0c7, type: 3}
+  m_Name: act4_intro
+  m_EditorClassIdentifier: ProjectX.Runtime::ProjectX.Story.DialogueDefinition
+  id: act4.intro
+  lines:
+  - speaker: 
+    text: The centre of the Chakravyuha.
+  - speaker: Duryodhana
+    text: One boy has broken six rings of my army! Acharya, is there no one who can
+      stop him?
+  - speaker: Dronacharya
+    text: 'Not one of us. Not in fair combat. Look at him: there is no gap between
+      his arrows.'
+  - speaker: Dronacharya
+    text: If he is to be stopped, we must do it together. May we be forgiven for
+      it.
+  - speaker: Abhimanyu
+    text: Six against one, and none of you will come alone? Then come together. I
+      am the son of Arjuna.

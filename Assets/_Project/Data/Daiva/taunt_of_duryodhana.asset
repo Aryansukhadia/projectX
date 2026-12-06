@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14dc3a107d45b4afa9da6e654830a2f5, type: 3}
+  m_Name: taunt_of_duryodhana
+  m_EditorClassIdentifier: ProjectX.Runtime::ProjectX.Daiva.DaivaEvent
+  id: taunt_of_duryodhana
+  title: Taunt of Duryodhana
+  line: '"A boy, alone? Bring me his crown." The royal guard comes for you.'
+  icon: 7
+  sound: 1
+  weight: 0.8
+  cooldown: 150
+  duration: 25
+  inField: 1
+  inVyuha: 1
+  minRing: 2
+  maxRing: 99
+  requiresMounted: 0
+  effect: 7
+  magnitude: 1
+  prefab: {fileID: 0}
+  spawnDefinition: {fileID: 11400000, guid: c2e556bb4197c9c6592dfe751d6cae48, type: 2}
+  spawnCount: 3
+  dialogueId: 
