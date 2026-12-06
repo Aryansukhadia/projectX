@@ -95,6 +95,118 @@ namespace ProjectX.EditorTools
             return rig;
         }
 
+        // ---- skinned character models ----
+
+        const string CharacterDir = "Assets/_Project/Art/Characters";
+
+        /// <summary>
+        /// Builds a character from its skinned model in Art/Characters/&lt;name&gt; when one exists, and from
+        /// primitives otherwise. The model has no animation clips: HumanoidRig drives its bones in code.
+        /// </summary>
+        public static HumanoidRig BuildCharacter(Transform parent, Look look, string modelName)
+        {
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>($"{CharacterDir}/{modelName}/{modelName}.fbx");
+            if (model == null) return BuildHumanoid(parent, look);
+
+            var material = CharacterMaterial(modelName);
+            var rigGo = Gen.Go("Rig", parent, Vector3.zero);
+            rigGo.transform.localScale = Vector3.one * (look.scale <= 0f ? 1f : look.scale);
+            var rig = rigGo.AddComponent<HumanoidRig>();
+            // The body pivot sits at hip height so the roll and the fall turn around the hips.
+            var body = Gen.Go("Body", rigGo.transform, new Vector3(0f, 0.95f, 0f));
+            var instance = Object.Instantiate(model, body.transform);
+            instance.name = "Model";
+            instance.transform.localPosition = new Vector3(0f, -0.95f, 0f);
+            instance.transform.localRotation = Quaternion.identity;
+            var animator = instance.GetComponent<Animator>();
+            if (animator != null) Object.DestroyImmediate(animator);
+            foreach (var renderer in instance.GetComponentsInChildren<Renderer>(true)) renderer.sharedMaterial = material;
+
+            Transform Bone(string name) => FindDeep(instance.transform, name);
+            rig.body = body.transform;
+            rig.torso = Bone("Spine");
+            rig.armLeft = Bone("LeftUpperArm");
+            rig.armRight = Bone("RightUpperArm");
+            rig.legLeft = Bone("LeftUpperLeg");
+            rig.legRight = Bone("RightUpperLeg");
+            // The model stands in a T-pose. These bring the arms down to the sides.
+            rig.armLeftRestEuler = new Vector3(0f, 0f, 78f);
+            rig.armRightRestEuler = new Vector3(0f, 0f, -78f);
+
+            var leftHand = Bone("LeftHand");
+            var rightHand = Bone("RightHand");
+            var props = AssetDatabase.LoadAssetAtPath<GameObject>($"{CharacterDir}/{modelName}/{modelName}_Props.fbx");
+            GameObject Prop(string propName, Transform hand)
+            {
+                if (props == null || hand == null) return null;
+                var source = FindDeep(props.transform, propName);
+                if (source == null) return null;
+                var prop = Object.Instantiate(source.gameObject);
+                prop.name = propName;
+                // Props are modelled upright. Laid along the character's forward axis in the T-pose hand,
+                // a sword points ahead when the arm hangs and a bow stands upright when the arm is raised to aim.
+                prop.transform.SetPositionAndRotation(hand.position, rigGo.transform.rotation * Quaternion.Euler(90f, 0f, 0f));
+                prop.transform.SetParent(hand, true);
+                foreach (var renderer in prop.GetComponentsInChildren<Renderer>(true)) renderer.sharedMaterial = material;
+                return prop;
+            }
+            if (look.bow) rig.bow = Prop("Prop_Bow", leftHand);
+            if (look.sword) rig.sword = Prop("Prop_Sword", rightHand);
+            if (look.wheel)
+            {
+                rig.wheel = Prop("Prop_ChariotWheel", rightHand);
+                if (rig.wheel != null) rig.wheel.SetActive(false);
+            }
+            var forearm = Bone("LeftLowerArm");
+            if (look.shield && forearm != null)
+            {
+                rig.shield = Gen.Prim(PrimitiveType.Cylinder, "Shield", rigGo.transform, Vector3.zero, new Vector3(0.6f, 0.03f, 0.6f), look.accent);
+                rig.shield.transform.SetPositionAndRotation(forearm.position + rigGo.transform.rotation * new Vector3(0f, 0f, 0.1f),
+                    rigGo.transform.rotation * Quaternion.Euler(0f, 0f, 0f));
+                rig.shield.transform.SetParent(forearm, true);
+            }
+
+            rig.renderers = rigGo.GetComponentsInChildren<Renderer>(true);
+            return rig;
+        }
+
+        static Transform FindDeep(Transform root, string name)
+        {
+            if (root.name == name) return root;
+            foreach (Transform child in root)
+            {
+                var found = FindDeep(child, name);
+                if (found != null) return found;
+            }
+            return null;
+        }
+
+        static Material CharacterMaterial(string modelName)
+        {
+            string texturePath = $"{CharacterDir}/{modelName}/{modelName}_Palette.png";
+            // Palette textures are tiny colour swatches. Filtering or compression would smear the colours.
+            if (AssetImporter.GetAtPath(texturePath) is TextureImporter importer &&
+                (importer.filterMode != FilterMode.Point || importer.textureCompression != TextureImporterCompression.Uncompressed))
+            {
+                importer.filterMode = FilterMode.Point;
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
+                importer.mipmapEnabled = false;
+                importer.SaveAndReimport();
+            }
+            string materialPath = $"{CharacterDir}/{modelName}/{modelName}.mat";
+            var material = AssetDatabase.LoadAssetAtPath<Material>(materialPath);
+            if (material == null)
+            {
+                material = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+                AssetDatabase.CreateAsset(material, materialPath);
+            }
+            material.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(texturePath));
+            material.SetColor("_BaseColor", Color.white);
+            material.SetFloat("_Smoothness", 0.25f);
+            EditorUtility.SetDirty(material);
+            return material;
+        }
+
         static T Save<T>(GameObject go, string name) where T : Component
         {
             Gen.EnsureFolder(Gen.PrefabDir);
@@ -125,7 +237,7 @@ namespace ProjectX.EditorTools
             go.GetComponent<Health>().team = Team.Pandava;
             go.GetComponent<Health>().maxHealth = definition.maxHealth;
             player.definition = definition;
-            player.rig = BuildHumanoid(go.transform, Abhimanyu.With(bow: true, sword: true, shield: true, wheel: true));
+            player.rig = BuildCharacter(go.transform, Abhimanyu.With(bow: true, sword: true, shield: true, wheel: true), "Abhimanyu");
 
             // Arrows find the hero through this trigger, which stays on while he rides the chariot.
             var hurtbox = Gen.Go("Hurtbox", go.transform, Vector3.zero);
